@@ -1,0 +1,83 @@
+{
+  "crop_types": {
+    "wheat": {
+      "growth_time": 100,
+      "water_requirement": 0.6,
+      "yield_per_cell": 1.0,
+      "disease_resistance": 0.7
+    },
+    "corn": {
+      "growth_time": 120,
+      "water_requirement": 0.8,
+      "yield_per_cell": 1.2,
+      "disease_resistance": 0.5
+    },
+    "rice": {
+      "growth_time": 90,
+      "water_requirement": 0.9,
+      "yield_per_cell": 1.1,
+      "disease_resistance": 0.6
+    }
+  },
+  "agent_capabilities": {
+    "plough": {
+      "action": "plough",
+      "speed": 1.0,
+      "energy_cost": 0.2,
+      "prerequisites": []
+    },
+    "sowing": {
+      "action": "sow",
+      "speed": 0.8,
+      "energy_cost": 0.15,
+      "prerequisites": ["plough"]
+    },
+    "watering": {
+      "action": "water",
+      "speed": 1.2,
+      "energy_cost": 0.1,
+      "prerequisites": ["sow"]
+    },
+    "harvesting": {
+      "action": "harvest",
+      "speed": 0.9,
+      "energy_cost": 0.25,
+      "prerequisites": ["sow", "water"]
+    },
+    "drone": {
+      "action": "scout",
+      "speed": 2.0,
+      "energy_cost": 0.05,
+      "prerequisites": []
+    }
+  },
+  "rules": {
+    "sequence_constraint": "plough -> sow -> water -> monitor -> harvest",
+    "water_frequency": "every 5-10 steps for growing crops",
+    "disease_check": "scout every 10 steps",
+    "priority_order": ["disease_treatment", "water_critical", "harvest_ready", "normal_ops"]
+  },
+  "resource_limits": {
+    "small_scenario": {
+      "tractors": 1,
+      "water_pumps": 1,
+      "max_concurrent_tasks": 3
+    },
+    "medium_scenario": {
+      "tractors": 2,
+      "water_pumps": 2,
+      "max_concurrent_tasks": 6
+    },
+    "large_scenario": {
+      "tractors": 3,
+      "water_pumps": 3,
+      "max_concurrent_tasks": 10
+    }
+  },
+  "thresholds": {
+    "water_critical": 0.2,
+    "water_optimal": 0.6,
+    "disease_probability_threshold": 0.3,
+    "growth_ready_threshold": 100
+  }
+}
