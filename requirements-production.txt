@@ -45,6 +45,7 @@ alembic>=1.12.0  # Database migrations
 redis>=5.0.0
 hiredis>=2.2.3  # Redis C parser for performance
 celery>=5.3.0  # Distributed task queue
+kombu>=5.3.0  # Messaging library for Celery
 
 # ==================================================
 # Monitoring and Metrics
@@ -170,3 +171,4 @@ tenacity>=8.2.3  # Retry library
 click>=8.1.7  # CLI framework
 tqdm>=4.66.1  # Progress bars
 rich>=13.7.0  # Terminal formatting
+brotli>=1.1.0  # Brotli compression
