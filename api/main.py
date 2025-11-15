@@ -39,6 +39,13 @@ app = FastAPI(
 # Setup middleware
 setup_middleware(app)
 
+# Include routers
+from api.ml_endpoints import router as ml_router
+from api.analytics_endpoints import router as analytics_router
+
+app.include_router(ml_router)
+app.include_router(analytics_router)
+
 # Initialize components
 config = get_config()
 logger = get_logger(__name__)

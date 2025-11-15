@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAI-Farm Advanced Analytics Dashboard</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+
+    <!-- D3.js -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <div class="dashboard-header">
+        <h1>🚜 FAI-Farm Advanced Analytics Dashboard</h1>
+        <div class="subtitle">Real-time Multi-Agent Simulation Analytics & Insights</div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Controls -->
+        <div class="controls">
+            <div class="control-group">
+                <label class="control-label">Simulation:</label>
+                <select id="simulationSelect">
+                    <option value="latest">Latest</option>
+                    <option value="all">All Simulations</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label class="control-label">Time Range:</label>
+                <select id="timeRangeSelect">
+                    <option value="24h">Last 24 Hours</option>
+                    <option value="7d">Last 7 Days</option>
+                    <option value="30d">Last 30 Days</option>
+                    <option value="all">All Time</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label class="control-label">Scenario:</label>
+                <select id="scenarioSelect">
+                    <option value="all">All Scenarios</option>
+                    <option value="small">Small</option>
+                    <option value="medium">Medium</option>
+                    <option value="large">Large</option>
+                </select>
+            </div>
+
+            <button id="refreshBtn">🔄 Refresh Data</button>
+            <button id="exportBtn">📥 Export Report</button>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="dashboard-grid">
+            <div class="card kpi-card">
+                <div class="kpi-label">Total Harvested</div>
+                <div class="kpi-value" id="kpiTotalHarvested">-</div>
+                <div class="kpi-change" id="kpiHarvestChange"></div>
+            </div>
+
+            <div class="card kpi-card">
+                <div class="kpi-label">Harvest Efficiency</div>
+                <div class="kpi-value" id="kpiHarvestEfficiency">-</div>
+                <div class="kpi-change" id="kpiEfficiencyChange"></div>
+            </div>
+
+            <div class="card kpi-card">
+                <div class="kpi-label">Disease Rate</div>
+                <div class="kpi-value" id="kpiDiseaseRate">-</div>
+                <div class="kpi-change" id="kpiDiseaseChange"></div>
+            </div>
+
+            <div class="card kpi-card">
+                <div class="kpi-label">Agent Utilization</div>
+                <div class="kpi-value" id="kpiAgentUtil">-</div>
+                <div class="kpi-change" id="kpiUtilChange"></div>
+            </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="dashboard-grid">
+            <!-- Harvest Trend -->
+            <div class="card full-width">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Harvest Trend Over Time</div>
+                        <div class="card-subtitle">Multi-metric time series analysis</div>
+                    </div>
+                </div>
+                <div class="chart-container large" id="harvestTrendChart"></div>
+            </div>
+
+            <!-- Disease Heatmap -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Disease Outbreak Heatmap</div>
+                </div>
+                <div class="chart-container" id="diseaseHeatmap"></div>
+            </div>
+
+            <!-- Agent Performance Radial -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Agent Performance</div>
+                </div>
+                <div class="chart-container" id="agentRadialChart"></div>
+            </div>
+
+            <!-- Cell State Distribution -->
+            <div class="card full-width">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Cell State Distribution</div>
+                        <div class="card-subtitle">Stacked area visualization</div>
+                    </div>
+                </div>
+                <div class="chart-container large" id="cellStateChart"></div>
+            </div>
+
+            <!-- ML Predictions -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Disease Prediction</div>
+                        <div class="card-subtitle">ML model predictions</div>
+                    </div>
+                </div>
+                <div id="mlPredictions">
+                    <div class="prediction-item">
+                        <div><span class="status-indicator status-good"></span> Low Risk Cells: <strong id="lowRiskCount">-</strong></div>
+                    </div>
+                    <div class="prediction-item">
+                        <div><span class="status-indicator status-warning"></span> Medium Risk Cells: <strong id="mediumRiskCount">-</strong></div>
+                    </div>
+                    <div class="prediction-item">
+                        <div><span class="status-indicator status-critical"></span> High Risk Cells: <strong id="highRiskCount">-</strong></div>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <small>Model Accuracy: <strong id="modelAccuracy">-</strong></small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Insights -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Key Insights</div>
+                </div>
+                <div id="insights">
+                    <ul id="insightsList" style="list-style: none; padding: 0;">
+                        <!-- Insights will be populated here -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Real-time Status -->
+        <div class="dashboard-grid">
+            <div class="card full-width">
+                <div class="card-header">
+                    <div class="card-title">System Status</div>
+                </div>
+                <div id="systemStatus">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                        <div>
+                            <strong>Active Simulations:</strong> <span id="activeSimsCount">-</span>
+                        </div>
+                        <div>
+                            <strong>Total Agents:</strong> <span id="totalAgentsCount">-</span>
+                        </div>
+                        <div>
+                            <strong>Database Status:</strong> <span id="dbStatus" class="status-indicator status-good"></span> Connected
+                        </div>
+                        <div>
+                            <strong>Cache Hit Rate:</strong> <span id="cacheHitRate">-</span>
+                        </div>
+                        <div>
+                            <strong>Last Update:</strong> <span id="lastUpdate">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/js/charts.js"></script>
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
