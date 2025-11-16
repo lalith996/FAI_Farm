@@ -1,0 +1,34 @@
+# Core simulation and agent frameworks
+mesa>=2.1.0
+networkx>=3.0
+
+# Planning and reasoning
+experta>=1.9.4
+ortools>=9.5.2237
+unified-planning[pyperplan]>=1.0.0
+
+# Orchestration (LangGraph-like - using custom implementation)
+# Note: LangGraph is part of LangChain ecosystem, using alternative approach
+
+# Data processing and visualization
+numpy>=1.24.0
+pandas>=2.0.0
+matplotlib>=3.7.0
+plotly>=5.14.0
+streamlit>=1.25.0
+
+# Machine Learning (optional, for disease detection)
+scikit-learn>=1.3.0
+
+# API and web
+fastapi>=0.100.0
+uvicorn>=0.23.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Utilities
+pyyaml>=6.0
+python-dotenv>=1.0.0
+colorlog>=6.7.0
